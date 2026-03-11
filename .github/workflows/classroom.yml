@@ -1,0 +1,95 @@
+name: Autograding Tests
+
+on:
+  push:
+    branches: [ main, solution ]
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: test1syntaxcheck
+      id: test1syntaxcheck
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: "Test 1: Syntax Check"
+        command: python3 -c "import json; json.load(open('ITAI1378 - Assignment 1.ipynb'))"
+        timeout: 60
+        max-score: 9
+
+    - name: test2libraryimportconfirmation
+      id: test2libraryimportconfirmation
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: "Test 2: Library Import Confirmation"
+        command: jupyter nbconvert --to notebook --execute ITAI1378 - Assignment 1.ipynb --stdout
+        timeout: 60
+        max-score: 9
+
+    - name: test3imagedownloadconfirmation
+      id: test3imagedownloadconfirmation
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: "Test 3: Image Download Confirmation"
+        command: jupyter nbconvert --to notebook --execute ITAI1378 - Assignment 1.ipynb --stdout
+        timeout: 60
+        max-score: 9
+
+    - name: test4imageloadconfirmation
+      id: test4imageloadconfirmation
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: "Test 4: Image Load Confirmation"
+        command: jupyter nbconvert --to notebook --execute ITAI1378 - Assignment 1.ipynb --stdout
+        timeout: 60
+        max-score: 9
+
+    - name: test5imagetypeandshape
+      id: test5imagetypeandshape
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: "Test 5: Image Type and Shape"
+        command: jupyter nbconvert --to notebook --execute ITAI1378 - Assignment 1.ipynb --stdout
+        timeout: 60
+        max-score: 18
+
+    - name: test6rgbconversion
+      id: test6rgbconversion
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: "Test 6: RGB Conversion"
+        command: jupyter nbconvert --to notebook --execute ITAI1378 - Assignment 1.ipynb --stdout
+        timeout: 60
+        max-score: 18
+
+    - name: test7rgbchannelsdisplay
+      id: test7rgbchannelsdisplay
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: "Test 7: RGB Channels Display"
+        command: jupyter nbconvert --to notebook --execute ITAI1378 - Assignment 1.ipynb --stdout
+        timeout: 60
+        max-score: 28
+
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST1SYNTAXCHECK_RESULTS: "${{ steps.test1syntaxcheck.outputs.result }}"
+        TEST2LIBRARYIMPORTCONFIRMATION_RESULTS: "${{ steps.test2libraryimportconfirmation.outputs.result }}"
+        TEST3IMAGEDOWNLOADCONFIRMATION_RESULTS: "${{ steps.test3imagedownloadconfirmation.outputs.result }}"
+        TEST4IMAGELOADCONFIRMATION_RESULTS: "${{ steps.test4imageloadconfirmation.outputs.result }}"
+        TEST5IMAGETYPEANDSHAPE_RESULTS: "${{ steps.test5imagetypeandshape.outputs.result }}"
+        TEST6RGBCONVERSION_RESULTS: "${{ steps.test6rgbconversion.outputs.result }}"
+        TEST7RGBCHANNELSDISPLAY_RESULTS: "${{ steps.test7rgbchannelsdisplay.outputs.result }}"
+      with:
+        runners: test1syntaxcheck,test2libraryimportconfirmation,test3imagedownloadconfirmation,test4imageloadconfirmation,test5imagetypeandshape,test6rgbconversion,test7rgbchannelsdisplay
